@@ -15,7 +15,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// Teste de integração de repository
+// Teste de integração de repository utilizando h2
 @DataJpaTest
 class UserRepositoryTest {
 
