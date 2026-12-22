@@ -21,9 +21,12 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<UserResponseDTO>> getUser(@PathVariable("id") Long id) {
+    public ResponseEntity<UserResponseDTO> getUser(@PathVariable("id") Long id) {
         logger.info("Accessed /api/users/id endpoint");
         Optional<UserResponseDTO> response = userService.findUserById(id);
-        return ResponseEntity.ok(response);
+        if (response.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response.get());
     }
 }

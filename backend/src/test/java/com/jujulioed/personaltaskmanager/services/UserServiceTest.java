@@ -20,6 +20,7 @@ import java.util.Optional;
 import static org.mockito.Mockito.when;
 
 // @ExtendWith(MockitoExtension.class): Integra o Mockito com o JUnit 5.
+// Testes unitários de Services
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
 
@@ -57,7 +58,7 @@ class UserServiceTest {
         assertEquals(user.getName(), response.name());
         assertEquals(user.getEmail(), response.email());
         assertEquals(user.isActive(), response.active());
-        assertEquals(user.getRegistrationData(), response.registrationDate());
+        assertEquals(user.getRegistrationDate(), response.registrationDate());
 
         verify(userRepository).findById(1L);
     }

@@ -22,7 +22,7 @@ public class UserService {
                         user.getName(),
                         user.getEmail(),
                         user.isActive(),
-                        user.getRegistrationData()
+                        user.getRegistrationDate()
                 ));
     }
 }
