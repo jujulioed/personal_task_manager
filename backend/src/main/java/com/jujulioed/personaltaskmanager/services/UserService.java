@@ -17,13 +17,12 @@ public class UserService {
     }
 
     public Optional<UserResponseDTO> findUserById(Long id) {
-        Optional<User> foundUser = this.userRepository.findById(id);
-
-        Optional<UserResponseDTO> response = Optional.of(new UserResponseDTO(
-                foundUser.get().getName(),
-                foundUser.get().getEmail(),
-                foundUser.get().isActive(),
-                foundUser.get().getRegistrationData()));
-        return response;
+        return userRepository.findById(id)
+                .map(user -> new UserResponseDTO(
+                        user.getName(),
+                        user.getEmail(),
+                        user.isActive(),
+                        user.getRegistrationData()
+                ));
     }
 }

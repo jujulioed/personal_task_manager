@@ -9,7 +9,6 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@EqualsAndHashCode(of = "id")
 @Table(name = "users")
 @Entity(name = "user")
 public class User {
@@ -17,9 +16,19 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String name;
+
+    @Column(nullable = false, unique = true)
     private String email;
-    private String password;
+
+    @Column(nullable = false)
+    private String passwordHash;
+
+    @Column(nullable = false)
     private boolean active;
-    private LocalDate registrationData;
+
+    @Column(nullable = false)
+    private LocalDate registrationDate;
 }

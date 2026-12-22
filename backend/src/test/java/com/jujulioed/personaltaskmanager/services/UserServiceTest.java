@@ -3,15 +3,17 @@ package com.jujulioed.personaltaskmanager.services;
 import com.jujulioed.personaltaskmanager.dto.user.UserResponseDTO;
 import com.jujulioed.personaltaskmanager.entity.User;
 import com.jujulioed.personaltaskmanager.repositories.UserRepository;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.internal.matchers.Null;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import javax.swing.text.html.Option;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -55,9 +57,22 @@ class UserServiceTest {
         assertEquals(user.getName(), response.name());
         assertEquals(user.getEmail(), response.email());
         assertEquals(user.isActive(), response.active());
-        assertEquals(user.getRegistrationData(), response.registrationData());
+        assertEquals(user.getRegistrationData(), response.registrationDate());
 
         verify(userRepository).findById(1L);
+    }
+
+    @Test
+    void shouldReturnEmptyWhenUserDoesNotExist() {
+        // Arrange
+        when(userRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        // Act
+        Optional<UserResponseDTO> result = userService.findUserById(1L);
+
+        // Assert
+        assertTrue(result.isEmpty());
     }
 
 }
